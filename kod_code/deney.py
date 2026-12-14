@@ -64,7 +64,9 @@ for (s, tip), g in K.groupby(["sinyal", "filtre"], sort=False):
     p = mannwhitneyu(a, b).pvalue if (a.std() > 0 or b.std() > 0) else 1.0
     for alg, gg in g.groupby("algoritma"):
         e = np.array(egriler[f"{s}|{tip}|{alg}"]); Jo = opt[(s, tip)]["J"]
-        ev = [POP * (int(np.argmax(np.array(c) <= Jo * 1.01)) + 1) for c in e if min(c) <= Jo * 1.01]
+        # GA: elit iki birey yeniden değerlendirilmez -> ilk nesil POP, sonrakiler POP-2 değerlendirme
+        adim = POP - 2 if alg == "GA" else POP
+        ev = [POP + int(np.argmax(np.array(c) <= Jo * 1.01)) * adim for c in e if min(c) <= Jo * 1.01]
         oz.append(dict(sinyal=s, filtre=tip, algoritma=alg, J_izgara=Jo, J_ort=gg.J.mean(), J_std=gg.J.std(), J_en_iyi=gg.J.min(),
                        basari=f"{gg.bulundu.sum()}/{N_KOSU}", deger_ort=np.mean(ev) if ev else np.nan, p_GA_PSO=p))
 pd.DataFrame(oz).to_csv(os.path.join(OUT, "ozet_egitim.csv"), index=False)

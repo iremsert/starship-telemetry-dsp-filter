@@ -72,7 +72,7 @@ f, ax = plt.subplots(1, 3, figsize=(13, 3.4))
 for i, key in enumerate(["h|Butterworth", "h|FIR", "v|Butterworth"]):
     s, tip = key.split("|"); Jo = iz[(iz.sinyal == s) & (iz.filtre == tip)].J.min()
     for alg, c in [("GA", "#2a6fdb"), ("PSO", "#e07b00")]:
-        E = np.array(yk[f"{key}|{alg}"]); ev = np.arange(1, E.shape[1] + 1) * 16
+        E = np.array(yk[f"{key}|{alg}"]); ev = 16 + np.arange(E.shape[1]) * (14 if alg == "GA" else 16)   # GA: elitler yeniden değerlendirilmez
         ax[i].plot(ev, E.mean(0), color=c, lw=2, label=alg); ax[i].fill_between(ev, E.min(0), E.max(0), color=c, alpha=.15)
     ax[i].axhline(Jo, color="k", ls=":", lw=1, label=T("Izgara optimumu", "Grid optimum"))
     ax[i].set(xlabel=T("Değerlendirme sayısı", "Evaluations"), ylabel="J", title=f"({'abc'[i]}) {tip}, " + (T("irtifa", "altitude") if s == "h" else T("hız", "speed")), ylim=(Jo * .98, Jo * 1.25))

@@ -23,7 +23,7 @@ Kaggle [Starship Launches Dataset (IFT-1 – IFT-8)](https://www.kaggle.com/data
 1. **Veri ve referans** (`kod_code/veri.py`): 1 Hz düzgün zaman ızgarası, eksik örneklerin doldurulması, GCV ile ayarlanan yumuşatıcı spline referansı.
 2. **Gürültü analizi** (`kod_code/analiz.py`): FFT/Welch güç spektrumu, kuantalama kuramıyla (q/√12) karşılaştırma, sinyal bandı ve SNR.
 3. **Model** (`kod_code/model.py`): kuantalama + OCR titremesi + kayıp kare içeren gürültü modeli; MA, FIR (Hamming) ve Butterworth filtreleri; grup gecikmesi; apoje ve iniş olayı tespiti; amaç fonksiyonu.
-4. **Optimizasyon** (`kod_code/optimizasyon.py`): PSO (İrem Sert) ve GA (Melih Demir); 16 birey × 25 iterasyon = 400 değerlendirme, 10 bağımsız koşu.
+4. **Optimizasyon** (`kod_code/optimizasyon.py`): PSO (İrem Sert) ve GA (Melih Demir); 16 birey × 25 iterasyon; PSO 400, GA 352 değerlendirme (GA'da iki elit birey yeniden değerlendirilmez), 10 bağımsız koşu.
 5. **Deney** (`kod_code/deney.py`): tam ızgara taraması (küresel optimum), GA/PSO koşuları, 200 gerçekleşmeli test, Mann–Whitney testi.
 6. **Ek test** (`kod_code/ek_test.py`): irtifa Butterworth problemindeki iki çözüm havzası ve Pareto verisi.
 
@@ -43,12 +43,12 @@ J = RMSE / RMSE_ham + RMSE_türev / RMSE_türev,ham + τ / 5 s + E / 5 s
 
 | Sinyal | Filtre | Izgara J* | GA ort. J · değerlendirme | PSO ort. J · değerlendirme |
 |---|---|---|---|---|
-| Hız | MA | 2,0367 | 2,0367 · 34 | 2,0367 · 29 |
-| Hız | FIR | 2,5005 | 2,5005 · 74 | 2,5005 · 59 |
-| Hız | Butterworth | 2,0580 | 2,0580 · 64 | 2,0580 · 51 |
-| İrtifa | MA | 1,7743 | 1,7743 · 38 | 1,7743 · 37 |
-| İrtifa | FIR | 1,8878 | 1,8878 · 104 | 1,8878 · 122 |
-| İrtifa | Butterworth | 1,5886 | 1,5790 · 82 | 1,5776 · 72 |
+| Hız | MA | 2,0367 | 2,0367 · 31 | 2,0367 · 29 |
+| Hız | FIR | 2,5005 | 2,5005 · 66 | 2,5005 · 59 |
+| Hız | Butterworth | 2,0580 | 2,0580 · 58 | 2,0580 · 51 |
+| İrtifa | MA | 1,7743 | 1,7743 · 36 | 1,7743 · 37 |
+| İrtifa | FIR | 1,8878 | 1,8878 · 93 | 1,8878 · 122 |
+| İrtifa | Butterworth | 1,5886 | 1,5790 · 73 | 1,5776 · 72 |
 
 ![Yakınsama](sekiller_figures/tr/yakinsama.png)
 
@@ -67,7 +67,7 @@ J = RMSE / RMSE_ham + RMSE_türev / RMSE_türev,ham + τ / 5 s + E / 5 s
 
 - **İrtifa:** optimize Butterworth amaç değerini 3,08'den 1,56'ya, olay zamanı hatasını 5,4 s'den 1,1 s'ye indirdi. Izgara iki ayrı çözüm havzası gösterdi: n = 1 (düşük gecikme) ve n = 2 (güçlü yumuşatma).
 - **Hız:** SNR yüksek olduğu için gerçek zamanlı uygulamada en iyi seçenek filtre uygulamamaktır.
-- **GA ve PSO:** aynı optimuma ulaştı; PSO beş problemde ortalama olarak daha az değerlendirme kullandı, irtifa Butterworth'teki fark anlamlı değildir (Mann–Whitney p = 0,199).
+- **GA ve PSO:** aynı optimuma ulaştı; PSO dört problemde ortalama olarak daha az değerlendirme kullandı (GA irtifa MA ve FIR'da daha hızlı), irtifa Butterworth'teki fark anlamlı değildir (Mann–Whitney p = 0,199).
 - **Çevrimdışı:** sıfır fazlı Butterworth (filtfilt) en iyi sonucu verdi (J = 0,57).
 
 ## Çalıştırma
@@ -116,7 +116,7 @@ Kaggle [Starship Launches Dataset (IFT-1 – IFT-8)](https://www.kaggle.com/data
 1. **Data and reference** (`kod_code/veri.py`): 1 Hz uniform time grid, gap filling, smoothing-spline reference tuned by GCV.
 2. **Noise analysis** (`kod_code/analiz.py`): FFT/Welch power spectrum, comparison with quantization theory (q/√12), signal band and SNR.
 3. **Model** (`kod_code/model.py`): noise model with quantization, OCR jitter and dropped frames; MA, FIR (Hamming) and Butterworth filters; group delay; apogee and landing event detection; objective function.
-4. **Optimization** (`kod_code/optimizasyon.py`): PSO (İrem Sert) and GA (Melih Demir); 16 individuals × 25 iterations = 400 evaluations, 10 independent runs.
+4. **Optimization** (`kod_code/optimizasyon.py`): PSO (İrem Sert) and GA (Melih Demir); 16 individuals × 25 iterations; 400 evaluations for PSO and 352 for GA (the two elite individuals are not re-evaluated), 10 independent runs.
 5. **Experiment** (`kod_code/deney.py`): full grid search (global optimum), GA/PSO runs, 200-realization test, Mann–Whitney test.
 6. **Extra test** (`kod_code/ek_test.py`): the two solution basins of the altitude Butterworth problem and Pareto data.
 
@@ -136,12 +136,12 @@ J = RMSE / RMSE_raw + RMSE_deriv / RMSE_deriv,raw + τ / 5 s + E / 5 s
 
 | Signal | Filter | Grid J* | GA mean J · evaluations | PSO mean J · evaluations |
 |---|---|---|---|---|
-| Speed | MA | 2.0367 | 2.0367 · 34 | 2.0367 · 29 |
-| Speed | FIR | 2.5005 | 2.5005 · 74 | 2.5005 · 59 |
-| Speed | Butterworth | 2.0580 | 2.0580 · 64 | 2.0580 · 51 |
-| Altitude | MA | 1.7743 | 1.7743 · 38 | 1.7743 · 37 |
-| Altitude | FIR | 1.8878 | 1.8878 · 104 | 1.8878 · 122 |
-| Altitude | Butterworth | 1.5886 | 1.5790 · 82 | 1.5776 · 72 |
+| Speed | MA | 2.0367 | 2.0367 · 31 | 2.0367 · 29 |
+| Speed | FIR | 2.5005 | 2.5005 · 66 | 2.5005 · 59 |
+| Speed | Butterworth | 2.0580 | 2.0580 · 58 | 2.0580 · 51 |
+| Altitude | MA | 1.7743 | 1.7743 · 36 | 1.7743 · 37 |
+| Altitude | FIR | 1.8878 | 1.8878 · 93 | 1.8878 · 122 |
+| Altitude | Butterworth | 1.5886 | 1.5790 · 73 | 1.5776 · 72 |
 
 ![Convergence](sekiller_figures/en/yakinsama.png)
 
@@ -160,7 +160,7 @@ J = RMSE / RMSE_raw + RMSE_deriv / RMSE_deriv,raw + τ / 5 s + E / 5 s
 
 - **Altitude:** the optimized Butterworth filter reduced the objective from 3.08 to 1.56 and the event timing error from 5.4 s to 1.1 s. The grid revealed two separate solution basins: n = 1 (low delay) and n = 2 (strong smoothing).
 - **Speed:** because the SNR is high, applying no filter is the best choice in real time.
-- **GA and PSO:** both reached the same optimum; PSO used fewer evaluations on average in five problems, and the difference on the altitude Butterworth problem is not significant (Mann–Whitney p = 0.199).
+- **GA and PSO:** both reached the same optimum; PSO used fewer evaluations on average in four problems (GA was faster on altitude MA and FIR), and the difference on the altitude Butterworth problem is not significant (Mann–Whitney p = 0.199).
 - **Offline:** the zero-phase Butterworth filter (filtfilt) gave the best result (J = 0.57).
 
 ## How to run
